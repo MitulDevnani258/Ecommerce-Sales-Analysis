@@ -1,0 +1,202 @@
+ONLINE RETAIL SALES & CUSTOMER BEHAVIOUR ANALYSIS
+
+Project Type: End-to-End Data Analytics Tools: Microsoft Excel, MySQL,
+Python, Power BI Dataset: UCI Machine Learning Repository - Online
+Retail Dataset URL:
+https://archive.ics.uci.edu/dataset/352/online+retail
+
+1. PROJECT OVERVIEW
+
+This project analyses transactional data from a UK-based online retail
+business. The goal is to turn raw transaction records into useful
+business insights about sales performance, products, customers, and
+geographic markets.
+
+The project follows an end-to-end analytics workflow: - Data inspection
+and cleaning in Microsoft Excel / Power Query - Data storage and
+business analysis in MySQL - Exploratory data analysis (EDA) in Python -
+Interactive reporting in Power BI
+
+2. BUSINESS OBJECTIVES
+
+The analysis is designed to answer questions such as: - What is the
+overall sales revenue and order volume? - How does revenue change over
+time? - Which products generate the most revenue? - Which customers
+contribute the most spending? - What proportion of customers place more
+than one order? - Which countries generate the most revenue? - How are
+sales distributed across markets?
+
+3. DATASET
+
+The project uses the UCI Online Retail dataset. It contains
+transaction-level records for a UK-based online retailer and includes
+fields such as:
+
+-   InvoiceNo: Invoice identifier. Invoices beginning with “C” indicate
+    cancellations.
+-   StockCode: Product identifier.
+-   Description: Product description.
+-   Quantity: Number of units in the transaction.
+-   InvoiceDate: Date and time of the transaction.
+-   UnitPrice: Price per unit.
+-   CustomerID: Customer identifier; some records do not contain one.
+-   Country: Customer’s country.
+
+Refer to the original UCI dataset page for the complete dataset
+description, citation requirements, and terms of use.
+
+4. DATA CLEANING AND PREPARATION
+
+The dataset was inspected and prepared before analysis.
+
+Key preparation decisions: - Exact duplicate transaction rows were
+removed. - InvoiceDate was converted to a date/time data type. - Missing
+CustomerID values were retained in the general sales data but excluded
+from customer-level calculations. - Negative quantities were treated as
+returns/credit adjustments and excluded from positive-sales analysis. -
+Transactions with cancellation invoice numbers beginning with “C” were
+excluded from positive-sales analysis. - Rows with Quantity <= 0 or
+UnitPrice <= 0 were excluded from positive-sales calculations. - Revenue
+was calculated as Quantity multiplied by UnitPrice.
+
+IMPORTANT METRIC DEFINITION
+
+The revenue used in the positive-sales analysis is:
+
+    Revenue = Quantity * UnitPrice
+
+Because cancelled invoices, negative quantities, and non-positive unit
+prices are excluded, this measure represents gross positive sales for
+the filtered records. It should not be described as net revenue or
+profit. Returns are not subtracted from this measure.
+
+5. TOOLS AND WORKFLOW
+
+A. MICROSOFT EXCEL - Inspected the source data. - Reviewed missing
+values, unusual quantities, prices, and duplicates. - Applied data type
+corrections and cleaning steps using Power Query. - Prepared data for
+SQL and Python analysis.
+
+B. MYSQL - Imported the transaction dataset into a relational table. -
+Checked record counts and key fields. - Analysed total revenue and order
+volume. - Performed monthly and daily sales analysis. - Calculated
+average daily revenue and month-over-month growth. - Analysed top
+products, top customers, country performance, and repeat versus one-time
+customers.
+
+C. PYTHON Libraries used: - pandas - numpy - matplotlib - seaborn
+
+Work performed: - Loaded and inspected the dataset. - Checked data
+types, missing values, and duplicate records. - Prepared a
+positive-sales analysis dataset. - Calculated key business KPIs. -
+Analysed monthly revenue, top products, country performance, and
+customer spending. - Created visualizations to explore trends and
+patterns.
+
+D. POWER BI An interactive report was created with three pages:
+
+Page 1 - Sales Overview - Total Revenue - Total Orders - Total
+Customers - Average Order Value - Monthly revenue trend - Top products
+and country sales
+
+Page 2 - Customer Insights - One-time customers - Repeat customers -
+Repeat customer rate - Revenue per customer - Top customers and customer
+purchase analysis
+
+Page 3 - Geographic Analysis - Revenue by country - Orders by country -
+Country-level comparisons - Revenue contribution by market
+
+6. VALIDATION
+
+The Power BI KPI values were compared with the corresponding Python
+results. The user verified that the compared KPI values matched.
+
+For a complete validation record, compare the same definitions and
+filters across all tools. In particular, confirm that cancelled
+invoices, non-positive quantities, non-positive prices, missing
+CustomerIDs, and duplicate rows are handled consistently.
+
+7. KEY FINDINGS AND BUSINESS RECOMMENDATIONS
+
+Add findings from your actual query and dashboard results in this
+section. Do not insert assumptions or estimated values.
+
+Suggested format: - Sales trend: [Describe the strongest/weakest sales
+period and evidence.] - Product performance: [Name the leading products
+and their revenue.] - Customer behaviour: [State one-time and repeat
+customer counts/rate.] - Customer value: [Describe the highest-spending
+customer segment or customers.] - Geographic performance: [Name the
+leading countries and their contribution.]
+
+Possible business recommendations, only where supported by your
+results: - Prioritise inventory planning for consistently high-revenue
+products. - Investigate low-performing periods and possible seasonal
+patterns. - Develop retention campaigns if the repeat-customer rate
+indicates an opportunity. - Review country-level performance before
+prioritising market expansion.
+
+8. REPOSITORY STRUCTURE
+
+A suggested GitHub repository structure:
+
+Online-Retail-Analysis/ | |– data/ | |– README.txt | |–
+online_retail_cleaned_sample.csv (optional small sample only) | |–
+excel/ | |– data_cleaning_steps.txt (or screenshots/documentation) | |–
+sql/ | |– sales_analysis.sql | |– product_customer_analysis.sql | |–
+python/ | |– Online_Retail_EDA.ipynb | |– requirements.txt | |– powerbi/
+| |– Online_Retail_Dashboard.pbix | |– screenshots/ | |–
+sales_overview.png | |– customer_insights.png | |–
+geographic_analysis.png | |– README.txt
+
+Adjust the names and folders to match the files actually included in
+your repository. Do not upload the full raw dataset unless its terms of
+use permit redistribution. Link to the original UCI source instead.
+
+9. HOW TO REPRODUCE THE ANALYSIS
+
+1.  Download the Online Retail dataset from the UCI source URL listed
+    above.
+2.  Follow the documented Excel / Power Query cleaning decisions.
+3.  Import the prepared data into MySQL and run the SQL scripts.
+4.  Open the Python notebook and update the CSV file path if required.
+5.  Install the Python dependencies listed in requirements.txt.
+6.  Run the notebook cells in order.
+7.  Open the Power BI file and update the data source path if required.
+
+Example dependency installation:
+
+    pip install pandas numpy matplotlib seaborn jupyter ipykernel
+
+10. LIMITATIONS
+
+-   The dataset covers a defined historical period and does not
+    represent current retail market conditions.
+-   CustomerID is missing for some transactions, so customer-level
+    analysis excludes those records.
+-   The positive-sales revenue measure excludes returns and
+    cancellations; it is not net revenue or profit.
+-   The dataset does not provide product cost, so profit and profit
+    margin cannot be calculated reliably.
+-   Repeat-customer classification is based only on the transactions in
+    the dataset’s observation period.
+
+11. PROJECT OUTCOME
+
+This project demonstrates a complete data analytics workflow using
+Excel, SQL, Python, and Power BI. It combines data preparation,
+querying, exploratory analysis, KPI validation, and interactive
+dashboard reporting.
+
+The project is intended as a portfolio demonstration of practical data
+analytics skills.
+
+12. DATA SOURCE AND ATTRIBUTION
+
+Dataset: Online Retail Source: UCI Machine Learning Repository URL:
+https://archive.ics.uci.edu/dataset/352/online+retail
+
+Please retain attribution to the original dataset source and review the
+source page for its current license and citation instructions before
+redistributing dataset files.
+
+END OF DOCUMENT
